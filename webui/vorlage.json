@@ -1,0 +1,78 @@
+{
+  "appearance": {
+    "name": "Twitch Miner",
+    "logo": ""
+  },
+  "claim_drops_startup": false,
+  "disable_ssl_cert_verification": false,
+  "disable_at_in_nickname": false,
+  "priority": [
+    "STREAK",
+    "DROPS",
+    "ORDER"
+  ],
+  "analytics": {
+    "enabled": true,
+    "refresh": 5,
+    "days_ago": 7
+  },
+  "logger": {
+    "save": true,
+    "console_level": "INFO",
+    "file_level": "INFO",
+    "console_username": false,
+    "auto_clear": true,
+    "time_zone": "Europe/Berlin",
+    "emoji": true,
+    "less": false,
+    "colored": true,
+    "colors": {
+      "STREAMER_ONLINE": "GREEN",
+      "STREAMER_OFFLINE": "RED",
+      "GAIN_FOR_RAID": "RESET",
+      "GAIN_FOR_CLAIM": "RESET",
+      "GAIN_FOR_WATCH": "RESET",
+      "GAIN_FOR_WATCH_STREAK": "RESET",
+      "BET_WIN": "MAGENTA",
+      "BET_LOSE": "RED",
+      "BET_REFUND": "RESET",
+      "BET_FILTERS": "RESET",
+      "BET_GENERAL": "RESET",
+      "BET_FAILED": "RESET",
+      "BET_START": "RESET",
+      "BONUS_CLAIM": "RESET",
+      "MOMENT_CLAIM": "RESET",
+      "JOIN_RAID": "RESET",
+      "DROP_CLAIM": "RESET",
+      "DROP_STATUS": "RESET",
+      "CHAT_MENTION": "RESET"
+    }
+  },
+  "defaults": {
+    "make_predictions": true,
+    "follow_raid": true,
+    "claim_drops": true,
+    "claim_moments": true,
+    "watch_streak": true,
+    "community_goals": false,
+    "chat": "ONLINE",
+    "bet": {
+      "strategy": "SMART",
+      "percentage": 5,
+      "percentage_gap": 20,
+      "max_points": 50000,
+      "minimum_points": 20000,
+      "stealth_mode": true,
+      "delay_mode": "FROM_END",
+      "delay": 6,
+      "filter": {
+        "enabled": true,
+        "by": "total_users",
+        "where": "LTE",
+        "value": 800
+      }
+    }
+  },
+  "followers": true,
+  "followers_order": "ASC"
+}

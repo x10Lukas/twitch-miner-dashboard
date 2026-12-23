@@ -1,0 +1,42 @@
+services:
+  miner:
+    image: rdavidoff/twitch-channel-points-miner-v2:2.0.7
+    container_name: twitch-channel-points-miner
+    restart: unless-stopped
+    stop_grace_period: 60s
+    stdin_open: true
+    tty: true
+    environment:
+      - TERM=xterm-256color
+    volumes:
+      - ./analytics:/usr/src/app/analytics
+      - ./cookies:/usr/src/app/cookies
+      - ./logs:/usr/src/app/logs
+      - ./config:/usr/src/app/config
+      - ./run.py:/usr/src/app/run.py:ro
+      - ./webui/miner_config.py:/usr/src/app/miner_config.py:ro
+    ports:
+      # Altes Dashboard: nur lokal, weil es Logs ohne Passwort ausliefert.
+      - "127.0.0.1:5000:5000"
+
+  webui:
+    image: rdavidoff/twitch-channel-points-miner-v2:2.0.7
+    container_name: twitch-miner-webui
+    restart: unless-stopped
+    entrypoint: ["python", "/webui/app.py"]
+    working_dir: /webui
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+    volumes:
+      - ./webui:/webui:ro
+      - ./config:/config
+      - ./analytics:/analytics:ro
+    ports:
+      - "8443:8443"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

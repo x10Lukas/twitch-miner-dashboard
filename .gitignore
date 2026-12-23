@@ -1,0 +1,8 @@
+# Persönliches: Zugangsdaten, Einstellungen, Verläufe
+config/
+cookies/
+logs/
+analytics/
+*.bak
+.env
+__pycache__/
